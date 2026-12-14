@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/record/record",
+    "pages/stats/stats",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/family/family"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FBF7F2",
+    "navigationBarTitleText": "宝宝手账",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF7F2"
+  },
+  "tabBar": {
+    "color": "#A8A198",
+    "selectedColor": "#4FA98A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日",
+        "iconPath": "images/home-gray.png",
+        "selectedIconPath": "images/home-mint.png"
+      },
+      {
+        "pagePath": "pages/record/record",
+        "text": "记录",
+        "iconPath": "images/record-gray.png",
+        "selectedIconPath": "images/record-mint.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "报表",
+        "iconPath": "images/stats-gray.png",
+        "selectedIconPath": "images/stats-mint.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/user-gray.png",
+        "selectedIconPath": "images/user-mint.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

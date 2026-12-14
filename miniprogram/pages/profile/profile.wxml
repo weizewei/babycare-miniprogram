@@ -1,0 +1,103 @@
+<view class="page">
+  <block wx:if="{{user}}">
+    <!-- 个人资料 -->
+    <view class="profile-card">
+      <image wx:if="{{user.avatarUrl}}" class="avatar" src="{{user.avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="avatar avatar-holder">👤</view>
+      <view class="profile-main">
+        <view class="nick">{{user.nickName}}</view>
+        <view class="profile-sub">微信登录 · 记录仅家庭可见</view>
+      </view>
+      <view class="edit-link" bindtap="toggleEdit">{{editing ? '取消' : '编辑'}}</view>
+    </view>
+
+    <view class="card edit-card" wx:if="{{editing}}">
+      <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{draftAvatar}}" class="avatar-preview" src="{{draftAvatar}}" mode="aspectFill"></image>
+        <view wx:else class="avatar-preview avatar-holder">＋</view>
+        <text class="avatar-tip">点击更换头像</text>
+      </button>
+
+      <view class="field">
+        <text class="field-label">昵称</text>
+        <input
+          class="field-input"
+          type="nickname"
+          value="{{draftName}}"
+          maxlength="20"
+          placeholder="请输入昵称"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <button class="btn btn-primary save-btn" loading="{{saving}}" bindtap="saveProfile">保存资料</button>
+    </view>
+
+    <!-- 家庭卡片 -->
+    <view class="card family-card" wx:if="{{family}}">
+      <view class="card-head">
+        <text class="card-title">{{family.name}}</text>
+        <text class="card-link" bindtap="goFamily">管理 ›</text>
+      </view>
+
+      <view class="baby-line">
+        <view class="baby-face">👶</view>
+        <view class="baby-info">
+          <view class="baby-name">{{family.babyName}}</view>
+          <view class="baby-sub">{{ageLabel || '未设置生日'}}</view>
+        </view>
+      </view>
+
+      <view class="member-row">
+        <view class="member" wx:for="{{members}}" wx:key="openid">
+          <image wx:if="{{item.avatarUrl}}" class="member-avatar" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+          <view wx:else class="member-avatar member-initial">{{item.initial}}</view>
+          <text class="member-name">{{item.isSelf ? '我' : item.nickName}}</text>
+          <text class="role-tag" wx:if="{{item.role === 'owner'}}">创建者</text>
+        </view>
+      </view>
+
+      <view class="invite-box">
+        <view class="invite-copy">
+          <view class="invite-title">邀请家人一起记录</view>
+          <view class="invite-sub">生成邀请码，72 小时内有效</view>
+        </view>
+        <button class="invite-btn" bindtap="invite">邀请</button>
+      </view>
+    </view>
+
+    <view class="card empty-family" wx:else>
+      <view class="empty-icon">👶</view>
+      <view class="empty-text">还没有加入家庭</view>
+      <button class="btn btn-primary family-btn" bindtap="goFamily">创建 / 加入家庭</button>
+    </view>
+
+    <!-- 菜单 -->
+    <view class="card menu">
+      <view class="menu-item" bindtap="goFamily">
+        <text>家庭与成员</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="invite">
+        <text>邀请家人</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="showPrivacy">
+        <text>数据与隐私</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item last" bindtap="showAbout">
+        <text>关于宝宝手账</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="hint foot">v1.0.0 · 记录数据仅供参考，不能替代医生诊断</view>
+  </block>
+
+  <view class="card empty" wx:else>
+    <view class="empty-text">正在加载…</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

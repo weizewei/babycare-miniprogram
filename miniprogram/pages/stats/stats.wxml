@@ -1,0 +1,136 @@
+<view class="page">
+  <view class="segmented">
+    <view
+      wx:for="{{dayOptions}}"
+      wx:key="key"
+      class="seg-item {{days === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onDays"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <block wx:if="{{!family}}">
+    <view class="card empty">
+      <view class="empty-icon">👶</view>
+      <view class="empty-text">加入家庭后才有数据报表</view>
+      <button class="btn btn-primary go-btn" bindtap="goFamily">创建 / 加入家庭</button>
+    </view>
+  </block>
+
+  <block wx:elif="{{totals}}">
+    <view class="range-text" wx:if="{{rangeText}}">{{rangeText}}</view>
+
+    <view class="overview-grid">
+      <view class="ov-card">
+        <view class="ov-value">{{totals.feedCount}}<text class="ov-unit">次</text></view>
+        <view class="ov-label">喂养次数</view>
+        <view class="ov-sub">平均间隔 {{gapText}}</view>
+      </view>
+      <view class="ov-card">
+        <view class="ov-value">{{totals.feedMl}}<text class="ov-unit">ml</text></view>
+        <view class="ov-label">总奶量</view>
+        <view class="ov-sub">亲喂 {{totals.breastMinutes}} 分钟</view>
+      </view>
+      <view class="ov-card">
+        <view class="ov-value">{{totals.diaperCount}}<text class="ov-unit">次</text></view>
+        <view class="ov-label">尿布次数</view>
+        <view class="ov-sub">小便 {{totals.peeCount}} · 大便 {{totals.poopCount}}</view>
+      </view>
+      <view class="ov-card">
+        <view class="ov-value">{{temp.count ? temp.avg : '--'}}<text class="ov-unit">℃</text></view>
+        <view class="ov-label">平均体温</view>
+        <view class="ov-sub">最高 {{temp.count ? temp.max : '--'}}℃</view>
+      </view>
+    </view>
+
+    <view class="card chart-card">
+      <view class="chart-head">
+        <text class="chart-title">每日趋势</text>
+        <text class="chart-peak">{{chartPeak}}</text>
+      </view>
+
+      <view class="chart-tabs">
+        <view
+          wx:for="{{metrics}}"
+          wx:key="key"
+          class="mini-chip {{metric === item.key ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onMetric"
+        >
+          {{item.label}}
+        </view>
+      </view>
+
+      <view class="chart">
+        <view class="bar-slot" wx:for="{{bars}}" wx:key="date">
+          <view class="bar-wrap">
+            <text class="bar-value" wx:if="{{item.showValue}}">{{item.value}}</text>
+            <view
+              class="bar {{item.today ? 'today' : ''}} {{item.zero ? 'zero' : ''}}"
+              style="height:{{item.pct}}%"
+            ></view>
+          </view>
+          <text class="bar-label">{{item.showLabel ? item.dayLabel : ''}}</text>
+        </view>
+      </view>
+
+      <view class="empty-text chart-empty" wx:if="{{empty}}">这段时间还没有记录</view>
+    </view>
+
+    <view class="card split-card">
+      <view class="chart-head">
+        <text class="chart-title">喂养构成</text>
+        <text class="chart-peak">共 {{feedSplit.breast + feedSplit.bottle}} 次</text>
+      </view>
+      <view class="split-bar">
+        <view class="split-breast" style="width:{{feedSplit.breastPct}}%"></view>
+        <view class="split-bottle" style="width:{{feedSplit.bottlePct}}%"></view>
+      </view>
+      <view class="split-legend">
+        <view class="legend-item">
+          <text class="legend-dot breast"></text>
+          亲喂 {{feedSplit.breast}} 次 · {{feedSplit.breastPct}}%
+        </view>
+        <view class="legend-item">
+          <text class="legend-dot bottle"></text>
+          瓶喂 {{feedSplit.bottle}} 次 · {{feedSplit.bottlePct}}%
+        </view>
+      </view>
+    </view>
+
+    <view class="card temp-card">
+      <view class="chart-head">
+        <text class="chart-title">体温</text>
+        <text class="chart-peak">{{temp.count}} 次测量</text>
+      </view>
+
+      <view class="temp-row" wx:if="{{temp.count}}">
+        <view class="temp-block">
+          <view class="temp-num">{{temp.avg}}</view>
+          <view class="temp-lab">平均</view>
+        </view>
+        <view class="temp-block">
+          <view class="temp-num hot">{{temp.max}}</view>
+          <view class="temp-lab">最高</view>
+        </view>
+        <view class="temp-block">
+          <view class="temp-num">{{temp.min}}</view>
+          <view class="temp-lab">最低</view>
+        </view>
+      </view>
+      <view class="empty-text" wx:else>还没有体温记录</view>
+
+      <view class="tip" wx:if="{{temp.max >= 37.5}}">
+        近期有偏高体温，请持续观察宝宝状态，必要时及时就医。
+      </view>
+    </view>
+
+    <view class="hint foot-note">数据由家庭成员共同记录，仅家庭内可见。</view>
+  </block>
+
+  <view class="loading-hint" wx:if="{{loading}}">正在统计…</view>
+
+  <view class="safe-bottom"></view>
+</view>

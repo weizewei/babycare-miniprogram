@@ -1,0 +1,159 @@
+<view class="sheet-root {{visible ? 'visible' : ''}}">
+  <view class="sheet-mask" bindtap="onClose" catchtouchmove="noop"></view>
+
+  <view class="sheet-panel">
+    <view class="sheet-bar"></view>
+    <view class="sheet-head">
+      <text class="sheet-title">记一笔</text>
+      <view class="sheet-close" bindtap="onClose">✕</view>
+    </view>
+
+    <view class="type-tabs">
+      <view
+        wx:for="{{types}}"
+        wx:key="key"
+        class="type-tab {{activeType === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTypeTap"
+        style="{{activeType === item.key ? 'background:' + item.bg + ';color:' + item.color : ''}}"
+      >
+        <text class="type-icon">{{item.icon}}</text>
+        <text class="type-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="sheet-body">
+      <block wx:if="{{activeType === 'feed'}}">
+        <view class="row-label">喂养方式</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{feedTypes}}"
+            wx:key="key"
+            class="chip {{feedType === item.key ? 'active' : ''}}"
+            data-field="feedType"
+            data-value="{{item.key}}"
+            bindtap="onPick"
+            >{{item.label}}</view
+          >
+        </view>
+
+        <block wx:if="{{feedType === 'breast'}}">
+          <view class="row-label">喂养侧别</view>
+          <view class="chip-row">
+            <view
+              wx:for="{{sides}}"
+              wx:key="key"
+              class="chip {{side === item.key ? 'active' : ''}}"
+              data-field="side"
+              data-value="{{item.key}}"
+              bindtap="onPick"
+              >{{item.label}}</view
+            >
+          </view>
+          <view class="row-label">单侧时长</view>
+          <view class="stepper">
+            <view class="step-btn" data-field="duration" data-step="-5" bindtap="onStep">−</view>
+            <view class="step-value">{{duration}}<text class="step-unit">分钟</text></view>
+            <view class="step-btn" data-field="duration" data-step="5" bindtap="onStep">＋</view>
+          </view>
+        </block>
+
+        <block wx:else>
+          <view class="row-label">奶量</view>
+          <view class="stepper">
+            <view class="step-btn" data-field="amount" data-step="-10" bindtap="onStep">−</view>
+            <view class="step-value">{{amount}}<text class="step-unit">ml</text></view>
+            <view class="step-btn" data-field="amount" data-step="10" bindtap="onStep">＋</view>
+          </view>
+        </block>
+      </block>
+
+      <block wx:elif="{{activeType === 'diaper'}}">
+        <view class="row-label">尿布情况</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{diaperTypes}}"
+            wx:key="key"
+            class="chip {{diaperType === item.key ? 'active' : ''}}"
+            data-field="diaperType"
+            data-value="{{item.key}}"
+            bindtap="onPick"
+            >{{item.label}}</view
+          >
+        </view>
+
+        <block wx:if="{{diaperType !== 'pee'}}">
+          <view class="row-label">便便颜色</view>
+          <view class="chip-row">
+            <view
+              wx:for="{{poopColors}}"
+              wx:key="key"
+              class="chip {{poopColor === item.key ? 'active' : ''}}"
+              data-field="poopColor"
+              data-value="{{item.key}}"
+              bindtap="onPick"
+              >{{item.label}}</view
+            >
+          </view>
+        </block>
+
+        <view class="tip">若出现白陶土色、鲜红色或黑色柏油样便，请及时咨询医生。</view>
+      </block>
+
+      <block wx:else>
+        <view class="temp-display">
+          <text class="temp-value">{{temperature}}</text>
+          <text class="temp-unit">℃</text>
+        </view>
+        <view class="stepper">
+          <view class="step-btn" data-field="temperature" data-step="-0.1" bindtap="onStep">−</view>
+          <view class="step-value">调温</view>
+          <view class="step-btn" data-field="temperature" data-step="0.1" bindtap="onStep">＋</view>
+        </view>
+        <view class="chip-row temp-quick">
+          <view class="chip" data-field="temperature" data-value="36.5" bindtap="onPick">36.5</view>
+          <view class="chip" data-field="temperature" data-value="37.0" bindtap="onPick">37.0</view>
+          <view class="chip" data-field="temperature" data-value="37.5" bindtap="onPick">37.5</view>
+          <view class="chip" data-field="temperature" data-value="38.0" bindtap="onPick">38.0</view>
+        </view>
+        <view class="row-label">测量方式</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{tempMethods}}"
+            wx:key="key"
+            class="chip {{tempMethod === item.key ? 'active' : ''}}"
+            data-field="tempMethod"
+            data-value="{{item.key}}"
+            bindtap="onPick"
+            >{{item.label}}</view
+          >
+        </view>
+        <view class="tip">腋温 ≥ 37.3℃ 提示发热；3 个月以下宝宝发热请立即就医。</view>
+      </block>
+
+      <view class="row-label">时间</view>
+      <view class="time-row">
+        <picker mode="date" value="{{dateValue}}" end="{{today}}" bindchange="onDate">
+          <view class="picker-pill">{{dateLabel}}</view>
+        </picker>
+        <picker mode="time" value="{{timeValue}}" bindchange="onTime">
+          <view class="picker-pill">{{timeValue}}</view>
+        </picker>
+      </view>
+
+      <view class="row-label">备注</view>
+      <input
+        class="note-input"
+        value="{{note}}"
+        maxlength="60"
+        placeholder="可选，如吐奶、哭闹情况"
+        placeholder-class="note-placeholder"
+        bindinput="onNote"
+      />
+    </scroll-view>
+
+    <view class="sheet-foot">
+      <button class="save-btn" loading="{{submitting}}" bindtap="onSave">保存记录</button>
+    </view>
+  </view>
+</view>

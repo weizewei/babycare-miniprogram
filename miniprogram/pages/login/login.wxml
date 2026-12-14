@@ -1,0 +1,64 @@
+<view class="login-page">
+  <view class="blob blob-a"></view>
+  <view class="blob blob-b"></view>
+
+  <view class="hero">
+    <view class="logo">🍼</view>
+    <view class="title">宝宝手账</view>
+    <view class="subtitle">把每一次喂养与成长，温柔记下</view>
+  </view>
+
+  <view class="features">
+    <view class="feature">
+      <text class="feature-icon">🍼</text>
+      <text>喂养 · 尿布 · 体温，一键记录</text>
+    </view>
+    <view class="feature">
+      <text class="feature-icon">📊</text>
+      <text>今日概况与 7 / 14 / 30 天报表</text>
+    </view>
+    <view class="feature">
+      <text class="feature-icon">👨‍👩‍👧</text>
+      <text>邀请家人共同照护，数据仅家庭可见</text>
+    </view>
+  </view>
+
+  <view class="card setup">
+    <view class="setup-title">完善我的资料</view>
+
+    <view class="setup-row">
+      <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <view wx:else class="avatar avatar-empty">👤</view>
+        <view class="avatar-badge">＋</view>
+      </button>
+      <view class="name-box">
+        <text class="name-label">昵称</text>
+        <input
+          class="name-input"
+          type="nickname"
+          value="{{nickName}}"
+          maxlength="20"
+          placeholder="怎么称呼你？"
+          bindinput="onNameInput"
+        />
+      </view>
+    </view>
+
+    <view class="agree-row" bindtap="toggleAgree">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">{{agreed ? '✓' : ''}}</view>
+      <view class="agree-text">
+        我已阅读并同意
+        <text class="link" catchtap="showPrivacy">《数据与隐私说明》</text>
+      </view>
+    </view>
+
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+
+    <button class="login-btn" loading="{{submitting}}" bindtap="onLogin">微信一键登录</button>
+    <view class="foot-hint">使用微信身份登录，无需手机号</view>
+    <view class="skip-link" bindtap="onSkip">先随便逛逛</view>
+  </view>
+
+  <view class="bottom-note">记录数据仅供参考，不能替代医生诊断</view>
+</view>

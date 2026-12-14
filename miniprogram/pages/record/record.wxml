@@ -1,0 +1,77 @@
+<view class="page">
+  <!-- 日期切换 -->
+  <view class="date-bar">
+    <view class="arrow" bindtap="prevDay">‹</view>
+    <picker mode="date" value="{{dateValue}}" end="{{maxDate}}" bindchange="onDate">
+      <view class="date-center">
+        <view class="date-label">{{label}}</view>
+        <view class="date-week">{{week}}</view>
+      </view>
+    </picker>
+    <view class="arrow {{isToday ? 'disabled' : ''}}" bindtap="nextDay">›</view>
+  </view>
+
+  <block wx:if="{{family}}">
+    <!-- 类型筛选 -->
+    <view class="filter-row">
+      <view class="chip {{filter === '' ? 'active' : ''}}" data-key="" bindtap="onFilter">
+        全部 {{total}}
+      </view>
+      <view
+        wx:for="{{typeFilters}}"
+        wx:key="key"
+        class="chip {{filter === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onFilter"
+      >
+        {{item.label}} {{item.count}}
+      </view>
+    </view>
+
+    <view class="card rec-list" wx:if="{{records.length}}">
+      <view
+        wx:for="{{records}}"
+        wx:key="_id"
+        class="rec-item"
+        data-id="{{item._id}}"
+        bindlongpress="onLongPress"
+      >
+        <view class="rec-icon" style="background:{{item.view.bg}}">{{item.view.icon}}</view>
+        <view class="rec-main">
+          <view class="rec-title">
+            {{item.view.title}}
+            <text class="rec-detail" wx:if="{{item.view.detail}}">{{item.view.detail}}</text>
+          </view>
+          <view class="rec-meta">{{item.createdByName}}</view>
+        </view>
+        <view class="rec-time">{{item.time}}</view>
+      </view>
+    </view>
+
+    <view class="card empty" wx:elif="{{!loading}}">
+      <view class="empty-icon">📝</view>
+      <view class="empty-text">这一天还没有{{filter ? '这类' : ''}}记录</view>
+      <view class="hint empty-tip">长按已有记录可以删除</view>
+    </view>
+
+    <view class="loading-hint" wx:if="{{loading}}">正在加载…</view>
+
+    <view class="fab" bindtap="openSheet">＋</view>
+  </block>
+
+  <view class="card empty" wx:else>
+    <view class="empty-icon">👶</view>
+    <view class="empty-text">还没有加入家庭</view>
+    <button class="btn btn-primary join-btn" bindtap="goFamily">创建 / 加入家庭</button>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
+
+<record-sheet
+  visible="{{sheetVisible}}"
+  type="{{sheetType}}"
+  date="{{dateValue}}"
+  bind:close="closeSheet"
+  bind:saved="onSaved"
+/>

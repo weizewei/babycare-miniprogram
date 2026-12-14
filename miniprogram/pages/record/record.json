@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "record-sheet": "../../components/record-sheet/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "navigationBarTitleText": "记录"
+}

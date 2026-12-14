@@ -1,0 +1,260 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  background: linear-gradient(140deg, #eaf6f0, #fdf6ec);
+  border-radius: 32rpx;
+  padding: 32rpx 30rpx;
+  box-shadow: 0 12rpx 30rpx rgba(79, 169, 138, 0.1);
+}
+
+.avatar {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 36rpx;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.avatar-holder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  color: #c9c2b8;
+}
+
+.profile-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.nick {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.profile-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.edit-link {
+  font-size: 24rpx;
+  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 24rpx;
+  padding: 10rpx 24rpx;
+}
+
+.edit-card {
+  margin-top: 20rpx;
+}
+
+.avatar-picker {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 0 24rpx;
+  line-height: 1.4;
+}
+
+.avatar-picker::after {
+  border: none;
+}
+
+.avatar-preview {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 40rpx;
+  background: #f6f2ec;
+  margin-bottom: 12rpx;
+}
+
+.avatar-tip {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.save-btn {
+  width: 100%;
+  margin-top: 28rpx;
+}
+
+/* 家庭卡片 */
+.family-card {
+  margin-top: 20rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.card-link {
+  font-size: 23rpx;
+  color: var(--text-3);
+}
+
+.baby-line {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 24rpx;
+  background: #f7fbf8;
+  border-radius: 24rpx;
+  padding: 20rpx 24rpx;
+}
+
+.baby-face {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+}
+
+.baby-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.baby-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.member-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22rpx;
+  margin-top: 26rpx;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  width: 108rpx;
+}
+
+.member-avatar {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  background: #e7f4ee;
+}
+
+.member-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.member-name {
+  font-size: 21rpx;
+  color: var(--text-2);
+  max-width: 108rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role-tag {
+  font-size: 18rpx;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 12rpx;
+  padding: 2rpx 10rpx;
+}
+
+.invite-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid var(--line);
+}
+
+.invite-title {
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.invite-sub {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.invite-btn {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  padding: 0 34rpx;
+  line-height: 64rpx;
+  height: 64rpx;
+  margin: 0;
+}
+
+.invite-btn::after {
+  border: none;
+}
+
+.empty-family {
+  margin-top: 20rpx;
+  text-align: center;
+  padding: 48rpx 32rpx;
+}
+
+.family-btn {
+  width: 100%;
+  margin-top: 28rpx;
+}
+
+/* 菜单 */
+.menu {
+  margin-top: 20rpx;
+  padding: 4rpx 30rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 104rpx;
+  font-size: 28rpx;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.menu-item.last {
+  border-bottom: none;
+}
+
+.menu-arrow {
+  color: #c9c2b8;
+  font-size: 32rpx;
+}
+
+.foot {
+  text-align: center;
+  margin-top: 32rpx;
+}

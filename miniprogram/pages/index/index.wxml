@@ -1,0 +1,130 @@
+<view class="page">
+  <!-- 顶部问候 -->
+  <view class="hello-row">
+    <view>
+      <view class="hello">{{greeting}}{{user ? '，' + user.nickName : ''}}</view>
+      <view class="date-text">{{todayLabel}}</view>
+    </view>
+    <view class="brand-dot">🌿</view>
+  </view>
+
+  <!-- 未加入家庭 -->
+  <view class="card empty-family" wx:if="{{!family && !loading}}">
+    <view class="empty-icon">👶</view>
+    <view class="empty-title">先建立一个宝宝的家</view>
+    <view class="hint empty-hint">创建家庭后，即可记录喂养、尿布和体温，并邀请家人一起照护。</view>
+    <button class="btn btn-primary create-btn" bindtap="goFamily">创建 / 加入家庭</button>
+  </view>
+
+  <block wx:if="{{family}}">
+    <!-- 今日概况卡片 -->
+    <view class="baby-card">
+      <view class="baby-top">
+        <view class="baby-left">
+          <view class="baby-name">
+            {{family.babyName}}
+            <text class="age-chip" wx:if="{{ageLabel}}">{{ageLabel}}</text>
+          </view>
+          <view class="family-name">{{family.name}}</view>
+        </view>
+        <view class="baby-emoji">👶</view>
+      </view>
+
+      <view class="metrics">
+        <view class="metric">
+          <view class="metric-value">{{summary ? summary.feedCount : 0}}</view>
+          <view class="metric-label">喂养 · 次</view>
+        </view>
+        <view class="metric">
+          <view class="metric-value">{{summary ? summary.feedMl : 0}}</view>
+          <view class="metric-label">奶量 · ml</view>
+        </view>
+        <view class="metric">
+          <view class="metric-value">{{summary ? summary.diaperCount : 0}}</view>
+          <view class="metric-label">尿布 · 次</view>
+        </view>
+        <view class="metric">
+          <view class="metric-value">{{summary && summary.lastTempValue ? summary.lastTempValue : '--'}}</view>
+          <view class="metric-label">体温 · ℃</view>
+        </view>
+      </view>
+
+      <view class="last-feed" wx:if="{{sinceFeed}}">
+        <text class="dot"></text>
+        距上次喂养 {{sinceFeed}}
+      </view>
+    </view>
+
+    <!-- 快捷记录 -->
+    <view class="section-head">
+      <text class="section-title">快速记录</text>
+      <text class="section-more" bindtap="goRecord">全部记录 ›</text>
+    </view>
+
+    <view class="quick-grid">
+      <view class="quick-item" data-type="feed" bindtap="openSheet">
+        <view class="quick-icon feed">🍼</view>
+        <text class="quick-label">喂养</text>
+      </view>
+      <view class="quick-item" data-type="diaper" data-preset="pee" bindtap="openSheet">
+        <view class="quick-icon pee">💧</view>
+        <text class="quick-label">小便</text>
+      </view>
+      <view class="quick-item" data-type="diaper" data-preset="poop" bindtap="openSheet">
+        <view class="quick-icon poop">💩</view>
+        <text class="quick-label">大便</text>
+      </view>
+      <view class="quick-item" data-type="temp" bindtap="openSheet">
+        <view class="quick-icon temp">🌡️</view>
+        <text class="quick-label">体温</text>
+      </view>
+    </view>
+
+    <!-- 今日时间线 -->
+    <view class="section-head">
+      <text class="section-title">今天</text>
+      <text class="section-more" wx:if="{{timeline.length}}">{{timeline.length}} 条记录</text>
+    </view>
+
+    <view class="card timeline" wx:if="{{timeline.length}}">
+      <view
+        wx:for="{{timeline}}"
+        wx:key="_id"
+        class="tl-item {{index === timeline.length - 1 ? 'last' : ''}}"
+      >
+        <view class="tl-dot" style="background:{{item.view.bg}}">{{item.view.icon}}</view>
+        <view class="tl-main">
+          <view class="tl-title">
+            {{item.view.title}}
+            <text class="tl-detail" wx:if="{{item.view.detail}}">{{item.view.detail}}</text>
+          </view>
+          <view class="tl-meta">{{item.time}} · {{item.createdByName}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card empty" wx:elif="{{!loading}}">
+      <view class="empty-icon">🍃</view>
+      <view class="empty-text">今天还没有记录，点上面的按钮开始吧</view>
+    </view>
+  </block>
+
+  <view class="card empty" wx:if="{{loading && !family}}">
+    <view class="empty-text">正在连接宝宝的家…</view>
+  </view>
+
+  <view class="card error-card" wx:if="{{error}}">
+    <view class="empty-text">{{error}}</view>
+    <view class="hint error-hint">若是首次运行，请按 README 完成云开发环境与数据库初始化。</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
+
+<record-sheet
+  visible="{{sheetVisible}}"
+  type="{{sheetType}}"
+  preset="{{sheetPreset}}"
+  bind:close="closeSheet"
+  bind:saved="onSaved"
+/>
