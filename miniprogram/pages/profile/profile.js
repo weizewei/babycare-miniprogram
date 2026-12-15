@@ -2,6 +2,13 @@ const app = getApp()
 const api = require('../../utils/api')
 const { ageInfo } = require('../../utils/date')
 
+function expiryText(value) {
+  if (!value) return ''
+  const d = new Date(value)
+  if (d.getTime() < Date.now()) return '邀请码已过期，请重新生成'
+  return `有效期至 ${d.getMonth() + 1} 月 ${d.getDate()} 日 ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
 Page({
   data: {
     user: null,
@@ -11,7 +18,10 @@ Page({
     editing: false,
     draftName: '',
     draftAvatar: '',
-    saving: false
+    saving: false,
+    inviting: false,
+    inviteCode: '',
+    inviteText: ''
   },
 
   onShow() {
@@ -102,24 +112,42 @@ Page({
       this.goFamily()
       return
     }
+    if (this.data.inviting) return
+    this.setData({ inviting: true })
     api
       .call('family', 'invite', {}, { loading: true, loadingText: '生成中' })
       .then((res) => {
-        wx.showModal({
-          title: '邀请家人',
-          content: `邀请码：${res.code}\n72 小时内有效。家人在「创建 / 加入家庭」中输入邀请码即可加入。`,
-          confirmText: '复制邀请码',
-          cancelText: '关闭',
-          success: (r) => {
-            if (!r.confirm) return
-            wx.setClipboardData({
-              data: res.code,
-              success: () => wx.showToast({ title: '已复制', icon: 'success' })
-            })
-          }
+        this.setData({
+          inviting: false,
+          inviteCode: res.code,
+          inviteText: expiryText(res.expiresAt)
         })
+        wx.showToast({ title: '邀请码已生成', icon: 'success' })
       })
-      .catch((err) => api.toast(err))
+      .catch((err) => {
+        this.setData({ inviting: false })
+        api.toast(err)
+      })
+  },
+
+  copyInvite() {
+    const code = this.data.inviteCode
+    if (!code) return
+    const baby = (this.data.family && this.data.family.babyName) || '宝宝'
+    wx.setClipboardData({
+      data: `我在用「宝宝手账」记录${baby}的喂养和健康，打开小程序一起记录吧～邀请码：${code}（72 小时内有效）`,
+      success: () => wx.showToast({ title: '邀请信息已复制', icon: 'success' })
+    })
+  },
+
+  // 分享给好友：对方点开直接进入家庭页并自动加入
+  onShareAppMessage() {
+    const code = this.data.inviteCode
+    const baby = (this.data.family && this.data.family.babyName) || '宝宝'
+    return {
+      title: `一起记录${baby}的日常`,
+      path: code ? `/pages/family/family?code=${code}` : '/pages/family/family'
+    }
   },
 
   goFamily() {

@@ -44,9 +44,17 @@ Page({
     canLeave: true
   },
 
-  onLoad() {
+  onLoad(options) {
     const today = dateKey(new Date())
     this.setData({ maxDate: today, babyBirthday: today, editBabyBirthday: today })
+
+    // 从分享卡片进入：预填邀请码，加载完成后自动加入
+    const raw = (options && options.code) || ''
+    const code = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '')
+    if (code) {
+      this.pendingCode = code
+      this.setData({ mode: 'join', code })
+    }
   },
 
   onShow() {
@@ -70,6 +78,7 @@ Page({
             leaveHint: '',
             canLeave: true
           })
+          this.joinPending()
           return
         }
         const members = (family.members || []).map((m) =>
@@ -158,6 +167,15 @@ Page({
       })
   },
 
+  // 分享卡片带过来的邀请码，只尝试一次
+  joinPending() {
+    const code = this.pendingCode
+    if (!code || this.data.submitting) return
+    this.pendingCode = ''
+    this.setData({ mode: 'join', code })
+    this.joinFamily()
+  },
+
   joinFamily() {
     if (this.data.submitting) return
     const code = (this.data.code || '').trim()
@@ -243,12 +261,25 @@ Page({
       })
   },
 
-  copyCode() {
-    if (!this.data.inviteCode) return
+  copyInvite() {
+    const code = this.data.inviteCode
+    if (!code) return
+    const baby = (this.data.family && this.data.family.babyName) || '宝宝'
     wx.setClipboardData({
-      data: this.data.inviteCode,
-      success: () => wx.showToast({ title: '已复制邀请码', icon: 'success' })
+      data: `我在用「宝宝手账」记录${baby}的喂养和健康，打开小程序一起记录吧～邀请码：${code}（72 小时内有效）`,
+      success: () => wx.showToast({ title: '邀请信息已复制', icon: 'success' })
     })
+  },
+
+  // 分享给好友：对方点开直接进入本页并自动加入
+  onShareAppMessage() {
+    const family = this.data.family
+    const baby = (family && family.babyName) || '宝宝'
+    const code = this.data.inviteCode
+    return {
+      title: `一起记录${baby}的日常`,
+      path: code ? `/pages/family/family?code=${code}` : '/pages/family/family'
+    }
   },
 
   removeMember(e) {

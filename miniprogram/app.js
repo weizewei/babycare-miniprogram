@@ -10,18 +10,22 @@ App({
     error: ''
   },
 
-  onLaunch() {
+  onLaunch(options) {
     if (!wx.cloud) {
       this.globalData.error = '当前微信版本过低，无法使用云开发能力'
       return
     }
-    const options = { traceUser: true }
-    if (this.globalData.env) options.env = this.globalData.env
-    wx.cloud.init(options)
+    const cloudOptions = { traceUser: true }
+    if (this.globalData.env) cloudOptions.env = this.globalData.env
+    wx.cloud.init(cloudOptions)
     this.initPromise = this.bootstrap()
 
+    // 从邀请分享进入时先不跳登录页，让对方直接加入家庭
+    const query = (options && options.query) || {}
+    const fromInvite = !!query.code
+
     // 首次使用时进入欢迎 / 资料页
-    if (!wx.getStorageSync('onboarded')) {
+    if (!wx.getStorageSync('onboarded') && !fromInvite) {
       setTimeout(() => {
         wx.reLaunch({ url: '/pages/login/login' })
       }, 0)

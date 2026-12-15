@@ -60,9 +60,18 @@
       <view class="invite-box">
         <view class="invite-copy">
           <view class="invite-title">邀请家人一起记录</view>
-          <view class="invite-sub">生成邀请码，72 小时内有效</view>
+          <view class="invite-sub">{{inviteCode ? '分享给家人，点开即可加入' : '生成邀请码，72 小时内有效'}}</view>
         </view>
-        <button class="invite-btn" bindtap="invite">邀请</button>
+        <button wx:if="{{!inviteCode}}" class="invite-btn" loading="{{inviting}}" bindtap="invite">邀请</button>
+      </view>
+
+      <view class="invite-panel" wx:if="{{inviteCode}}">
+        <view class="invite-code">{{inviteCode}}</view>
+        <view class="invite-expire">{{inviteText}}</view>
+        <view class="invite-actions">
+          <button class="btn btn-primary half" open-type="share">分享给好友</button>
+          <button class="btn btn-ghost half" bindtap="copyInvite">复制邀请</button>
+        </view>
       </view>
     </view>
 

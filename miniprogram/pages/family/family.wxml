@@ -125,13 +125,14 @@
         <view class="invite-code">{{inviteCode}}</view>
         <view class="invite-hint">{{inviteText}}</view>
         <view class="invite-actions">
-          <button class="btn btn-ghost half" bindtap="copyCode">复制邀请码</button>
-          <button class="btn btn-plain half" loading="{{inviting}}" bindtap="invite">重新生成</button>
+          <button class="btn btn-primary half" open-type="share">分享给好友</button>
+          <button class="btn btn-ghost half" bindtap="copyInvite">复制邀请</button>
         </view>
+        <button class="btn btn-plain invite-gen" loading="{{inviting}}" bindtap="invite">重新生成邀请码</button>
       </block>
 
       <block wx:else>
-        <view class="hint">生成 6 位邀请码，家人在「加入家庭」中输入即可加入，72 小时内有效。</view>
+        <view class="hint">生成 6 位邀请码后分享给家人，对方点开小程序即可直接加入，72 小时内有效。</view>
         <button class="btn btn-ghost invite-gen" loading="{{inviting}}" bindtap="invite">生成邀请码</button>
       </block>
     </view>

@@ -219,6 +219,39 @@
   border: none;
 }
 
+.invite-panel {
+  margin-top: 20rpx;
+}
+
+.invite-code {
+  margin: 20rpx 0 10rpx;
+  text-align: center;
+  font-size: 60rpx;
+  font-weight: 700;
+  letter-spacing: 12rpx;
+  color: var(--primary-dark);
+  background: #f3faf6;
+  border-radius: 22rpx;
+  padding: 24rpx 0 24rpx 12rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.invite-expire {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.invite-actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.half {
+  flex: 1;
+}
+
 .empty-family {
   margin-top: 20rpx;
   text-align: center;
