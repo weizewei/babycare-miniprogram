@@ -9,6 +9,6 @@ module.exports = {
   // 云开发环境 ID，callContainer 也依赖它
   cloudEnv: 'prod-d2g6l7s3609f34c43',
 
-  // 云托管服务名称（控制台创建服务时填写的名称）
-  cloudRunService: 'babycare-api'
+  // 云托管服务名称，必须与控制台「服务设置」里的名称一致
+  cloudRunService: 'express'
 }
