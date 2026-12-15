@@ -86,9 +86,9 @@ mysql -h <内网地址> -P 3306 -u <用户名> -p < schema.sql
 
 | 变量 | 说明 |
 | --- | --- |
-| `MYSQL_HOST` | MySQL 内网地址，支持 `10.0.0.8` 或 `10.0.0.8:3306` 两种写法 |
-| `MYSQL_PORT` | 端口默认 `3306`；`MYSQL_HOST` 里已带端口时以 host 为准 |
-| `MYSQL_USER` | 数据库用户名 |
+| `MYSQL_ADDRESS` | MySQL 内网地址（云托管自动注入），兼容 `MYSQL_HOST`；支持 `10.0.0.8` 或 `10.0.0.8:3306` |
+| `MYSQL_PORT` | 端口默认 `3306`；地址里已带端口时以地址为准 |
+| `MYSQL_USERNAME` | 数据库账号（云托管自动注入），兼容 `MYSQL_USER` |
 | `MYSQL_PASSWORD` | 数据库密码 |
 | `MYSQL_DATABASE` | 数据库名，`babycare` |
 | `MYSQL_POOL_SIZE` | 连接池大小，默认 `10` |
