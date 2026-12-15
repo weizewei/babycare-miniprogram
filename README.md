@@ -47,14 +47,10 @@ babycare/
 │   ├── components/record-sheet/ # 通用「记一笔」底部弹层
 │   ├── utils/                   # config、api 封装、日期、常量、记录描述
 │   └── images/                  # TabBar 图标
-├── server/                      # 云托管后端（默认使用）
-│   ├── index.js                 # Express 入口：鉴权 + 路由 + 限流 + 错误兜底
-│   ├── lib/                     # 连接池、事务、校验、脱敏输出、限流
-│   ├── modules/                 # login / family / record / stats
-│   ├── sql/schema.sql           # MySQL 建库建表脚本
-│   └── Dockerfile               # 云托管构建文件
-└── cloudfunctions/api/          # 云开发云函数（回退方案）
+├── cloudfunctions/api/          # 云开发云函数（回退方案）
 ```
+
+云托管服务端在独立仓库 [babycare-service](https://github.com/weizewei/babycare-service)（根目录含 `Dockerfile`），本仓库只保留小程序与回退用的云函数。
 
 ## 快速开始（云托管 + MySQL）
 
@@ -76,7 +72,7 @@ babycare/
 
 ### 4. 初始化表结构
 
-在 MySQL 控制台「导入 SQL」或命令行执行 [schema.sql](file:///workspace/babycare/server/sql/schema.sql)：
+在 MySQL 控制台「导入 SQL」，或把服务仓库里的 [schema.sql](https://github.com/weizewei/babycare-service/blob/master/sql/schema.sql) 下载后执行：
 
 ```bash
 mysql -h <内网地址> -P 3306 -u <用户名> -p < schema.sql
@@ -102,7 +98,7 @@ mysql -h <内网地址> -P 3306 -u <用户名> -p < schema.sql
 
 ### 6. 部署后端
 
-云托管服务 →「部署」→ 选择 GitHub 仓库 **`weizewei/babycare-service`**（根目录就是服务端代码，含 `Dockerfile`），等待构建完成。本地改完代码可直接上传 `server/` 目录，内容与该仓库一致。
+云托管服务 →「部署」→ 选择 GitHub 仓库 **`weizewei/babycare-service`**（根目录就是服务端代码，含 `Dockerfile`），等待构建完成。
 
 服务「网络设置」中 **关闭公网访问**，只保留小程序内网调用。这样 `X-WX-OPENID` 只能由微信平台注入，外部无法伪造身份。
 
@@ -244,7 +240,7 @@ module.exports = {
 | 云托管控制台提示需要认证 / 企业主体 | 走方案 B 云开发，或完成认证后再切回云托管 |
 | 提示「无法识别用户身份」 | 确认服务已关闭公网访问、通过 `wx.cloud.callContainer` 调用；本地调试需 `ALLOW_DEV_OPENID=1` |
 | 提示「数据库连接失败」 | 检查 `MYSQL_*` 环境变量、MySQL 实例状态与内网访问是否开启 |
-| 提示「数据库尚未初始化」 | 执行 `server/sql/schema.sql` 建表 |
+| 提示「数据库尚未初始化」 | 执行服务仓库的 `sql/schema.sql` 建表 |
 | 云函数调用失败 | 确认 `cloudfunctions/api` 已「上传并部署：云端安装依赖」，且 `config.backend` 为 `cloud` |
 | 头像不显示 | 云开发存储权限改为「所有用户可读，仅创建者可写」 |
 | 日期跨天不对 | 服务端按北京时间（UTC+8）计算 `dateKey`，请确保设备时区正确 |

@@ -1,5 +1,5 @@
 // 后端接入方式
-// cloudrun：微信云托管 + MySQL（server/ 目录，支持 MySQL，推荐）
+// cloudrun：微信云托管 + MySQL（服务仓库 babycare-service，支持 MySQL，推荐）
 // cloud   ：云开发云函数 + 云数据库（cloudfunctions/ 目录，回退方案）
 const backend = 'cloudrun'
 
