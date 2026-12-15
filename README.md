@@ -67,7 +67,7 @@ babycare/
 ### 3. 开通云托管与 MySQL
 
 1. 开发者工具 →「云开发」→ 开通环境（记下环境 ID）。
-2. 控制台 →「云托管」→ 新建服务（服务名记下来，本项目当前用模板默认名 `express`，要改名需同步改 `config.js` 的 `cloudRunService`），勾选「开启内网访问」。
+2. 控制台 →「云托管」→ 新建服务（服务名记下来，本项目当前是 `express-h8ki`，要改名需同步改 `config.js` 的 `cloudRunService`），勾选「开启内网访问」。
 3. 控制台 →「云托管」→「MySQL」→ 开通实例（5.7 / 8.0 均可，Serverless 按量计费），创建数据库 `babycare`，记下**内网地址、端口、用户名、密码**。
 
 ### 4. 初始化表结构
@@ -110,7 +110,7 @@ mysql -h <内网地址> -P 3306 -u <用户名> -p < schema.sql
 module.exports = {
   backend: 'cloudrun',        // 使用云托管；回退云开发时改成 'cloud'
   cloudEnv: 'prod-d2g6l7s3609f34c43', // 云开发环境 ID（callContainer 依赖它）
-  cloudRunService: 'express'  // 控制台里的服务名称
+  cloudRunService: 'express-h8ki'  // 控制台里的服务名称
 }
 ```
 

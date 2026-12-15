@@ -10,5 +10,5 @@ module.exports = {
   cloudEnv: 'prod-d2g6l7s3609f34c43',
 
   // 云托管服务名称，必须与控制台「服务设置」里的名称一致
-  cloudRunService: 'express'
+  cloudRunService: 'express-h8ki'
 }
