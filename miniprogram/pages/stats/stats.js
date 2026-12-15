@@ -68,12 +68,18 @@ Page({
             this.setData({ loading: false, empty: true })
             return
           }
-          const totalFeeds = data.feedSplit.breast + data.feedSplit.bottle
+          const breast = data.feedSplit.breast
+          const bottle = data.feedSplit.bottle
+          const formula = data.feedSplit.formula || 0
+          const totalFeeds = breast + bottle + formula
+          const pct = (value) => (totalFeeds ? Math.round((value / totalFeeds) * 100) : 0)
           const feedSplit = {
-            breast: data.feedSplit.breast,
-            bottle: data.feedSplit.bottle,
-            breastPct: totalFeeds ? Math.round((data.feedSplit.breast / totalFeeds) * 100) : 0,
-            bottlePct: totalFeeds ? Math.round((data.feedSplit.bottle / totalFeeds) * 100) : 0
+            breast,
+            bottle,
+            formula,
+            breastPct: pct(breast),
+            bottlePct: pct(bottle),
+            formulaPct: pct(formula)
           }
           this.setData(
             {

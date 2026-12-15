@@ -138,7 +138,7 @@ const handlers = {
 
     const totals = emptySummary()
     const dailyMap = {}
-    const feedSplit = { breast: 0, bottle: 0 }
+    const feedSplit = { breast: 0, bottle: 0, formula: 0 }
     const temps = []
 
     for (let i = 0; i < days; i++) {
@@ -179,6 +179,7 @@ const handlers = {
       }
       if (record.type === 'feed') {
         if (record.feedType === 'breast') feedSplit.breast += 1
+        else if (record.feedType === 'formula') feedSplit.formula += 1
         else feedSplit.bottle += 1
       }
     })

@@ -192,6 +192,11 @@
   transition: width 0.3s;
 }
 
+.split-formula {
+  background: #9ccbe8;
+  transition: width 0.3s;
+}
+
 .split-legend {
   display: flex;
   justify-content: space-between;
@@ -218,6 +223,10 @@
 
 .legend-dot.bottle {
   background: #f2c58f;
+}
+
+.legend-dot.formula {
+  background: #9ccbe8;
 }
 
 .temp-row {

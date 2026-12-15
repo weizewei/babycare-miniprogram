@@ -80,7 +80,7 @@ function describeRecord(record) {
       if (record.side) parts.push(labelOf(SIDES, record.side))
       if (record.duration > 0) parts.push(`${record.duration} 分钟`)
     } else {
-      result.title = '瓶喂'
+      result.title = record.feedType === 'formula' ? '奶粉' : '瓶喂'
       if (record.amount > 0) parts.push(`${record.amount} ml`)
     }
     result.detail = parts.join(' · ')

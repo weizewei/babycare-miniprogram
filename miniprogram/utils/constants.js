@@ -6,7 +6,8 @@ const RECORD_TYPES = [
 
 const FEED_TYPES = [
   { key: 'breast', label: '亲喂' },
-  { key: 'bottle', label: '瓶喂' }
+  { key: 'bottle', label: '瓶喂' },
+  { key: 'formula', label: '奶粉' }
 ]
 
 const SIDES = [

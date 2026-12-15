@@ -82,11 +82,12 @@
     <view class="card split-card">
       <view class="chart-head">
         <text class="chart-title">喂养构成</text>
-        <text class="chart-peak">共 {{feedSplit.breast + feedSplit.bottle}} 次</text>
+        <text class="chart-peak">共 {{feedSplit.breast + feedSplit.bottle + feedSplit.formula}} 次</text>
       </view>
       <view class="split-bar">
         <view class="split-breast" style="width:{{feedSplit.breastPct}}%"></view>
         <view class="split-bottle" style="width:{{feedSplit.bottlePct}}%"></view>
+        <view class="split-formula" style="width:{{feedSplit.formulaPct}}%"></view>
       </view>
       <view class="split-legend">
         <view class="legend-item">
@@ -96,6 +97,10 @@
         <view class="legend-item">
           <text class="legend-dot bottle"></text>
           瓶喂 {{feedSplit.bottle}} 次 · {{feedSplit.bottlePct}}%
+        </view>
+        <view class="legend-item">
+          <text class="legend-dot formula"></text>
+          奶粉 {{feedSplit.formula}} 次 · {{feedSplit.formulaPct}}%
         </view>
       </view>
     </view>

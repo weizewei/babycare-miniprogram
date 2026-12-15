@@ -4,7 +4,7 @@ const { cleanText, pick, clampNumber, dateKeyOf, isDateKey } = require('../lib/v
 const { findFamily, isOwner } = require('../lib/context')
 
 const TYPES = ['feed', 'diaper', 'temp']
-const FEED_TYPES = ['breast', 'bottle']
+const FEED_TYPES = ['breast', 'bottle', 'formula']
 const SIDES = ['left', 'right', 'both']
 const DIAPER_TYPES = ['pee', 'poop', 'mixed']
 const POOP_COLORS = ['yellow', 'green', 'brown', 'black', 'red']
