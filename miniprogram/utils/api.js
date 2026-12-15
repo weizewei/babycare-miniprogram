@@ -1,38 +1,67 @@
 const { labelOf, typeMeta, SIDES, POOP_COLORS, TEMP_METHODS } = require('./constants')
 const { formatTime } = require('./date')
+const config = require('./config')
 
-// 调用云函数：统一错误处理、可选 loading
-// 所有请求都走同一个云函数 api，通过 scope 路由到后端模块
+// 云函数调用：返回 { code, data } / { code, message }
+function callFunction(payload) {
+  return wx.cloud.callFunction({ name: 'api', data: payload }).then((res) => (res && res.result) || {})
+}
+
+// 云托管调用：POST /api，平台自动注入 X-WX-OPENID
+function callContainer(payload) {
+  const options = {
+    path: '/api',
+    method: 'POST',
+    header: {
+      'X-WX-SERVICE': config.cloudRunService,
+      'content-type': 'application/json'
+    },
+    data: payload
+  }
+  if (config.cloudEnv) options.config = { env: config.cloudEnv }
+  return wx.cloud.callContainer(options).then((res) => {
+    const body = res && res.data
+    if (typeof body === 'string') {
+      try {
+        return JSON.parse(body)
+      } catch (e) {
+        return {}
+      }
+    }
+    return body || {}
+  })
+}
+
+// 统一错误处理、可选 loading
+// 所有请求都走同一个入口，通过 scope 路由到后端模块
 function call(scope, action, data = {}, options = {}) {
   const { loading = false, loadingText = '处理中' } = options
   if (!wx.cloud) {
-    return Promise.reject(new Error('当前微信版本不支持云开发'))
+    return Promise.reject(new Error('当前微信版本不支持云能力'))
   }
   if (loading) wx.showLoading({ title: loadingText, mask: true })
-  return wx.cloud
-    .callFunction({
-      name: 'api',
-      data: Object.assign({}, data, { scope, action })
-    })
-    .then(
-      (res) => {
-        if (loading) wx.hideLoading()
-        const result = (res && res.result) || {}
-        if (result.code !== 0) {
-          const err = new Error(result.message || '操作失败')
-          err.code = result.code
-          throw err
-        }
-        return result.data
-      },
-      (err) => {
-        if (loading) wx.hideLoading()
-        console.error('[cloud]', scope, action, err)
-        const e = new Error('网络开小差了，请稍后再试')
-        e.code = -1
-        throw e
+
+  const payload = Object.assign({}, data, { scope, action })
+  const request = config.backend === 'cloudrun' ? callContainer(payload) : callFunction(payload)
+
+  return request.then(
+    (result) => {
+      if (loading) wx.hideLoading()
+      if (result.code !== 0) {
+        const err = new Error(result.message || '操作失败')
+        err.code = result.code
+        throw err
       }
-    )
+      return result.data
+    },
+    (err) => {
+      if (loading) wx.hideLoading()
+      console.error('[api]', config.backend, scope, action, err)
+      const e = new Error('网络开小差了，请稍后再试')
+      e.code = -1
+      throw e
+    }
+  )
 }
 
 function toast(err, fallback = '操作失败') {

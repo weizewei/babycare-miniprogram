@@ -1,0 +1,17 @@
+{
+  "name": "babycare-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "宝宝手账云托管后端（Express + MySQL）",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

@@ -1,0 +1,14 @@
+// 后端接入方式
+// cloudrun：微信云托管 + MySQL（server/ 目录，支持 MySQL，推荐）
+// cloud   ：云开发云函数 + 云数据库（cloudfunctions/ 目录，回退方案）
+const backend = 'cloudrun'
+
+module.exports = {
+  backend,
+
+  // 云开发环境 ID，callContainer 也依赖它
+  cloudEnv: 'prod-d2g6l7s3609f34c43',
+
+  // 云托管服务名称（控制台创建服务时填写的名称）
+  cloudRunService: 'babycare-api'
+}

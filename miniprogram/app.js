@@ -1,9 +1,10 @@
 const api = require('./utils/api')
+const config = require('./utils/config')
 
 App({
   globalData: {
-    // 留空则使用云开发默认环境；也可填入环境 ID，例如 'babycare-1g2h3i'
-    env: '',
+    // 云开发 / 云托管共用的环境 ID，留空则使用默认环境，例如 'babycare-1g2h3i'
+    env: config.cloudEnv,
     user: null,
     family: null,
     error: ''
