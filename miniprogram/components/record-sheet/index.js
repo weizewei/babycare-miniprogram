@@ -64,9 +64,9 @@ Component({
           poopColor: POOP_COLORS.some((t) => t.key === last.poopColor) ? last.poopColor : 'yellow'
         }
       }
-      const temperature = Number(last.temperature)
+      // 体温是测量值，只沿用测量方式，数值每次重置
       return {
-        temperature: temperature >= 34 && temperature <= 43 ? temperature.toFixed(1) : '36.8',
+        temperature: '36.8',
         tempMethod: TEMP_METHODS.some((t) => t.key === last.tempMethod) ? last.tempMethod : 'axillary'
       }
     },

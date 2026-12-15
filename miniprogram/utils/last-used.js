@@ -23,7 +23,7 @@ function save(record) {
   } else if (record.type === 'diaper') {
     data.diaper = { diaperType: record.diaperType, poopColor: record.poopColor }
   } else if (record.type === 'temp') {
-    data.temp = { temperature: record.temperature, tempMethod: record.tempMethod }
+    data.temp = { tempMethod: record.tempMethod }
   }
   wx.setStorageSync(KEY, data)
 }
