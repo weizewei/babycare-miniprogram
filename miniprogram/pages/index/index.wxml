@@ -62,24 +62,24 @@
     </view>
 
     <view class="quick-grid">
-      <view class="quick-item" data-type="feed" bindtap="quickAdd" bindlongpress="openSheet">
+      <view class="quick-item" data-type="feed" bindtap="openSheet">
         <view class="quick-icon feed">🍼</view>
         <text class="quick-label">喂养</text>
       </view>
-      <view class="quick-item" data-type="diaper" data-preset="pee" bindtap="quickAdd" bindlongpress="openSheet">
+      <view class="quick-item" data-type="diaper" data-preset="pee" bindtap="openSheet">
         <view class="quick-icon pee">💧</view>
         <text class="quick-label">小便</text>
       </view>
-      <view class="quick-item" data-type="diaper" data-preset="poop" bindtap="quickAdd" bindlongpress="openSheet">
+      <view class="quick-item" data-type="diaper" data-preset="poop" bindtap="openSheet">
         <view class="quick-icon poop">💩</view>
         <text class="quick-label">大便</text>
       </view>
-      <view class="quick-item" data-type="temp" bindtap="quickAdd" bindlongpress="openSheet">
+      <view class="quick-item" data-type="temp" bindtap="openSheet">
         <view class="quick-icon temp">🌡️</view>
         <text class="quick-label">体温</text>
       </view>
     </view>
-    <view class="hint quick-hint">喂养、尿布点一下按上次参数直接记录，长按可调整</view>
+    <view class="hint quick-hint">点一下带入上次填写的内容，时间默认为现在</view>
 
     <!-- 今日时间线 -->
     <view class="section-head">
