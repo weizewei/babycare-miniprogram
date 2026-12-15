@@ -1,4 +1,5 @@
 const api = require('../../utils/api')
+const lastUsed = require('../../utils/last-used')
 const { RECORD_TYPES, FEED_TYPES, SIDES, DIAPER_TYPES, POOP_COLORS, TEMP_METHODS } = require('../../utils/constants')
 const { dateKey, formatTime, toDate } = require('../../utils/date')
 
@@ -46,28 +47,48 @@ Component({
   methods: {
     noop() {},
 
+    // 同类记录沿用上次填写的参数
+    defaultsFor(type) {
+      const last = lastUsed.get(type) || {}
+      if (type === 'feed') {
+        return {
+          feedType: FEED_TYPES.some((t) => t.key === last.feedType) ? last.feedType : 'breast',
+          side: SIDES.some((t) => t.key === last.side) ? last.side : 'both',
+          duration: Number(last.duration) > 0 ? Number(last.duration) : 15,
+          amount: Number(last.amount) > 0 ? Number(last.amount) : 90
+        }
+      }
+      if (type === 'diaper') {
+        return {
+          diaperType: DIAPER_TYPES.some((t) => t.key === last.diaperType) ? last.diaperType : 'pee',
+          poopColor: POOP_COLORS.some((t) => t.key === last.poopColor) ? last.poopColor : 'yellow'
+        }
+      }
+      const temperature = Number(last.temperature)
+      return {
+        temperature: temperature >= 34 && temperature <= 43 ? temperature.toFixed(1) : '36.8',
+        tempMethod: TEMP_METHODS.some((t) => t.key === last.tempMethod) ? last.tempMethod : 'axillary'
+      }
+    },
+
     reset() {
       const now = new Date()
       const target = this.properties.date || dateKey(now)
       const type = RECORD_TYPES.some((t) => t.key === this.properties.type) ? this.properties.type : 'feed'
-      const preset = DIAPER_TYPES.some((t) => t.key === this.properties.preset) ? this.properties.preset : 'pee'
-      this.setData({
-        activeType: type,
-        feedType: 'breast',
-        side: 'both',
-        duration: 15,
-        amount: 90,
-        diaperType: preset,
-        poopColor: 'yellow',
-        temperature: '36.8',
-        tempMethod: 'axillary',
-        note: '',
-        dateValue: target,
-        timeValue: formatTime(now),
-        dateLabel: this.labelFor(target),
-        today: dateKey(now),
-        submitting: false
-      })
+      const preset = DIAPER_TYPES.some((t) => t.key === this.properties.preset) ? this.properties.preset : ''
+      const defaults = this.defaultsFor(type)
+      if (preset) defaults.diaperType = preset
+      this.setData(
+        Object.assign(defaults, {
+          activeType: type,
+          note: '',
+          dateValue: target,
+          timeValue: formatTime(now),
+          dateLabel: this.labelFor(target),
+          today: dateKey(now),
+          submitting: false
+        })
+      )
     },
 
     labelFor(key) {
@@ -82,7 +103,9 @@ Component({
     },
 
     onTypeTap(e) {
-      this.setData({ activeType: e.currentTarget.dataset.key })
+      const type = e.currentTarget.dataset.key
+      if (type === this.data.activeType) return
+      this.setData(Object.assign({ activeType: type }, this.defaultsFor(type)))
     },
 
     onPick(e) {
@@ -167,6 +190,7 @@ Component({
       api
         .call('record', 'add', built.value, { loading: true, loadingText: '保存中' })
         .then((res) => {
+          lastUsed.save(built.value)
           this.setData({ submitting: false })
           wx.showToast({ title: '已记录', icon: 'success' })
           this.triggerEvent('saved', res.record || {})

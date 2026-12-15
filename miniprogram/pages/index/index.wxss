@@ -201,6 +201,39 @@
   color: var(--text-2);
 }
 
+.quick-hint {
+  margin-top: 14rpx;
+  text-align: center;
+}
+
+/* 撤销条 */
+.undo-bar {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: 150rpx;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  border-radius: 22rpx;
+  background: rgba(45, 42, 38, 0.92);
+  box-shadow: 0 10rpx 28rpx rgba(0, 0, 0, 0.18);
+}
+
+.undo-text {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.undo-action {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #9fe0c4;
+  padding-left: 24rpx;
+}
+
 /* 时间线 */
 .timeline {
   padding: 10rpx 28rpx;
